@@ -68,12 +68,20 @@ function hindiPlay(text){
 /* ---------- Player (shared) ---------- */
 function playSignSequence(items){
   if(!items||!items.length)return;
-  var q=items.slice();
+  var q=items.slice();var busySince=0;
   var timer=setInterval(function(){
-    if(!q.length){clearInterval(timer);avatarbusy=false;return;}
+    if(!q.length&&!avatarbusy){clearInterval(timer);return;}
+    if(avatarbusy&&busySince&&Date.now()-busySince>12000){
+      /* Watchdog: never let one bad sign freeze the queue forever. */
+      logLine('Sign timed out, moving on.');avatarbusy=false;busySince=0;
+    }
+    if(!q.length)return;
     if(!avatarbusy){
-      avatarbusy=true;var item=q.shift();logLine('Playing sign: '+item.label);
-      if(!lookup[item.sign]){
+      avatarbusy=true;busySince=Date.now();var item=q.shift();logLine('Playing sign: '+item.label);
+      /* Chrome removed XSLTProcessor, which CWASA needs for raw hns_sign
+         HamNoSys. Signs are pre-converted to hamgestural_sign; the few
+         unconvertible ones fingerspell instead of hanging playback. */
+      if(!lookup[item.sign]||(lookup[item.sign].indexOf('<hns_sign')!==-1&&typeof XSLTProcessor==='undefined')){
         logLine('SiGML not available for: '+item.sign);avatarbusy=false;
         for(var i=item.sign.length-1;i>=0;i--)
           q.unshift({sign:item.sign[i].toUpperCase(),label:item.label+' · '+item.sign[i].toUpperCase()});
@@ -136,7 +144,7 @@ var wait=setInterval(function(){
       document.querySelectorAll('.divCtrlPanel').forEach(function(e){e.style.display='none';});
       document.getElementById('avatar_wrapper').style.display='block';
       document.getElementById('currentWord').textContent='Hello';
-      var ta=document.querySelector('.txtaSiGMLText'),bp=document.querySelector('.bttnPlaySiGMLText');if(ta&&bp){ta.value=lookup['hello']||'<sigml><hns_sign gloss="hello"><hamnosys_nonmanual><hnm_mouthpicture picture="hVlU"/></hamnosys_nonmanual><hamnosys_manual><hamflathand/><hamthumboutmod/><hambetween/><hamfinger2345/><hamextfingeru/><hampalmd/><hamshouldertop/><hamlrat/><hamarmextended/><hamswinging/><hamrepeatfromstart/></hamnosys_manual></hns_sign></sigml>';bp.click();}
+      var ta=document.querySelector('.txtaSiGMLText'),bp=document.querySelector('.bttnPlaySiGMLText');if(ta&&bp){ta.value=lookup['hello']||'<sigml><hamgestural_sign gloss="hello"><sign_nonmanual><mouthing_tier><mouth_picture picture="hVlU"/></mouthing_tier></sign_nonmanual><sign_manual><handconfig handshape="flat" thumbpos="out" second_handshape="finger2345"/><handconfig extfidir="u"/><handconfig palmor="d"/><location_bodyarm location="shouldertop" side="right_at" contact="armextended"/><rpt_motion repetition="fromstart"><wristmotion motion="swinging"/></rpt_motion></sign_manual></hamgestural_sign></sigml>';bp.click();}
       setTimeout(function(){document.getElementById('hellomsg').style.display='none';
         document.getElementById('leftSide').style.display='block';},10000);
     },6000);
