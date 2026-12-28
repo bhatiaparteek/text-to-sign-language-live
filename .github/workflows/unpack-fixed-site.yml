@@ -1,0 +1,32 @@
+name: Unpack fixed site
+on:
+  push:
+    paths:
+      - text-to-sign-language-live.zip
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and commit
+        run: |
+          set -e
+          rm -rf /tmp/site-unpack
+          mkdir -p /tmp/site-unpack
+          unzip -o text-to-sign-language-live.zip -d /tmp/site-unpack
+          src=/tmp/site-unpack
+          if [ ! -f "$src/index.html" ]; then
+            found=$(find /tmp/site-unpack -name index.html | head -n 1)
+            src=$(dirname "$found")
+          fi
+          echo "Using source: $src"
+          rsync -a "$src/" ./ --exclude .git/
+          rm -f text-to-sign-language-live.zip
+          rm -f .github/workflows/unpack-fixed-site.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Free schools India app"
+          git push
