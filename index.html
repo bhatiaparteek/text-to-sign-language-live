@@ -3,51 +3,233 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Text to Indian Sign Language Avatar — Learn and Feel Labs</title>
-<meta name="description" content="Type English or Hindi text and watch an avatar sign it in Indian Sign Language. Free research prototype by Learn and Feel Labs.">
+<title>Text & Speech to Indian Sign Language</title>
+<meta name="description" content="Type English or Hindi, search 1,208 signs, and watch an avatar sign in Indian Sign Language. DST-funded research prototype from Thapar University, Patiala.">
+<meta name="theme-color" content="#123c69">
 <link rel="icon" href="images/favicon.png">
-<link href="vendor-local/bootstrap.min.css" rel="stylesheet">
-<link href="css/custom.css" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/cwasa.css">
+<link rel="stylesheet" href="css/custom.css">
 <script src="avatar_files/allcsa.js"></script>
 <script>var TUavatarLoaded=false;var avatarbusy=false;</script>
 </head>
 <body onload="CWASA.init();">
-<nav class="navbar navbar-default navbar-fixed-top"><div class="container">
-<div class="navbar-header"><a class="navbar-brand" href="./" style="padding:0 0 0 10px"><img src="images/logo.png" alt="Learn and Feel Labs" style="height:55px"></a></div>
-<ul class="nav navbar-nav navbar-right"><li><a href="https://learnandfeellabs.com/">Learn and Feel Labs</a></li></ul>
-</div></nav>
-<div class="container" id="loading"><div class="row"><div class="col-md-12 text-center">
-<span style="background:#ebf8a4;padding:8px 20px">Loading avatar. Please wait…</span>
-</div></div></div>
-<div class="container" id="avatar_wrapper" style="display:none"><div class="row">
-<div class="col-md-6">
-<h1 id="hellomsg" style="font-weight:bold">Hello! I am your ISL avatar.</h1>
-<div id="leftSide" style="display:none">
-<ul class="nav nav-tabs nav-justified">
-<li><a href="#" id="menu1-h">English to ISL</a></li>
-<li><a href="#" id="menu2-h">Hindi to ISL</a></li>
-<li><a href="#" id="menu3-h">Examples</a></li>
-</ul>
-<div id="menu1"><br><label for="engtext">Enter English text here</label>
-<textarea id="engtext" class="form-control" maxlength="500" style="width:100%;height:80px"></textarea><br>
-<button type="button" id="playeng" class="btn btn-primary">Play</button>
-<button type="button" id="btnClearEng" class="btn btn-default">Clear</button></div>
-<div id="menu2" style="display:none"><br><label for="transliterateTextarea">Enter Hindi text (Devanagari):</label>
-<textarea class="form-control" id="transliterateTextarea" maxlength="500" style="width:100%;height:80px">नमस्ते, छात्र स्कूल में किताब पढ़ता है।</textarea><br>
-<button type="button" id="playhindi" class="btn btn-primary">Play</button>
-<button type="button" id="btnClearHindi" class="btn btn-default">Clear</button></div>
-<div id="menu3" style="display:none;max-height:250px;overflow-y:scroll"><br><label>Example Sentences</label>
-<table class="table table-striped"><tbody id="examples"></tbody></table></div>
-<br>
-<div id="debugpane"><label>Gloss / Debugger:</label>
-<button type="button" id="clrDebugger" style="float:right" class="btn btn-sm">Clear</button>
-<div style="clear:both"></div><div id="debugger" aria-live="polite"></div></div>
-<p style="margin-top:16px;color:#555">Research prototype. Signs are from the original project lexicon and are being validated with Deaf ISL users; please do not rely on it as a certified interpreter.</p>
-</div></div>
-<div class="col-md-6"><div class="CWASAPanel av0" align="center"><div class="divAv av0">
-<canvas class="canvasAv av0" ondragstart="return false" width="374" height="403"></canvas>
-</div></div><div id="currentWord" class="alert alert-warning"></div></div>
-</div></div>
+<a class="skip-link" href="#main">Skip to sign app</a>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="Text to Indian Sign Language home">
+    <img src="images/logo.png" alt="" width="54" height="54">
+    <span><strong>Text to Indian Sign Language</strong><small>Thapar University, Patiala · DST sponsored project</small></span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#dictionary">Dictionary</a><a href="#examples">Examples</a>
+    <a href="#school">School</a><a href="#project">Project & team</a><a href="#collaborate">Collaborate</a>
+  </nav>
+</header>
+
+<main id="main" class="shell">
+  <section class="hero" aria-labelledby="page-title">
+    <div>
+      <p class="eyebrow">Free learning tool · English + Hindi</p>
+      <h1 id="page-title">Speak or type. See signs.</h1>
+      <p>Type or speak a sentence, tap an example, or search the sign dictionary. The avatar plays each sign in sequence.</p>
+      <div class="stats" aria-label="App facts">
+        <span><strong id="signCount">1,208</strong> signs in database</span>
+        <span><strong>2</strong> input languages</span>
+        <span><strong>Speech</strong> to sign</span><span><strong>Offline</strong> ready</span>
+      </div>
+    </div>
+    <div class="notice" role="note">
+      <strong>Research prototype</strong>
+      <p>Signs come from the original project lexicon and are being validated with Deaf ISL users. Please do not rely on this as a certified interpreter.</p>
+    </div>
+  </section>
+
+  <div class="start-paths" aria-label="Start">
+      <button type="button" class="start-card" id="startSpeak"><span>🎤</span><strong>Speak</strong><small>English or Hindi voice</small></button>
+      <button type="button" class="start-card" id="startType"><span>⌨️</span><strong>Type</strong><small>Write a sentence</small></button>
+      <a class="start-card" href="#examples"><span>▶</span><strong>Examples</strong><small>Tap and watch</small></a>
+      <a class="start-card" href="#school"><span>🎒</span><strong>Student lessons</strong><small>Maths · Hindi · quiz</small></a>
+      <button type="button" class="start-card" id="startTeacher"><span>👩‍🏫</span><strong>Teacher mode</strong><small>Big screen for class</small></button>
+    </div>
+    <div class="toolbar panel" aria-label="Display and classroom controls">
+      <button type="button" id="teacherMode" aria-pressed="false">👩‍🏫 Teacher / classroom mode</button>
+      <button type="button" id="fontToggle" aria-pressed="false">A+ Larger text</button>
+      <button type="button" id="contrastToggle" aria-pressed="false">◐ High contrast</button>
+      <button type="button" id="installApp" hidden>⬇ Install app</button>
+      <span id="progressSummary" role="status">Progress: 0 lessons · 0 quiz correct</span>
+    </div>
+
+  <section class="app-grid" aria-label="Sign translator">
+    <div class="panel controls-panel">
+      <div class="tabs" role="tablist" aria-label="Input language">
+        <button id="tab-en" role="tab" aria-selected="true" aria-controls="panel-en">English to ISL</button>
+        <button id="tab-hi" role="tab" aria-selected="false" aria-controls="panel-hi" tabindex="-1">हिंदी से ISL</button>
+      </div>
+
+      <div id="panel-en" role="tabpanel" aria-labelledby="tab-en">
+        <label for="engtext">Enter English text</label>
+        <textarea id="engtext" maxlength="500" rows="4" placeholder="Example: Hello student, learn sign language">Hello student learn</textarea>
+        <div class="row between"><span class="hint">Unknown words are fingerspelled.</span><span class="count" id="engCount">0 / 500</span></div>
+        <div class="actions">
+          <button type="button" id="playeng" class="primary">▶ Play signs</button>
+          <button type="button" id="micEng" aria-pressed="false">🎤 Speak</button>
+          <button type="button" id="btnClearEng">Clear</button>
+          <button type="button" id="favEng" aria-pressed="false">☆ Save</button>
+        </div>
+      </div>
+
+      <div id="panel-hi" role="tabpanel" aria-labelledby="tab-hi" hidden>
+        <label for="transliterateTextarea">हिंदी पाठ लिखें (देवनागरी)</label>
+        <textarea id="transliterateTextarea" maxlength="500" rows="4" lang="hi">नमस्ते, छात्र स्कूल में किताब पढ़ता है।</textarea>
+        <div class="row between"><span class="hint">जाने हुए शब्दों के चिह्न चलेंगे; अन्य शब्द अक्षर-अक्षर दिखेंगे।</span><span class="count" id="hiCount">0 / 500</span></div>
+        <div class="actions">
+          <button type="button" id="playhindi" class="primary">▶ चिह्न चलाएँ</button>
+          <button type="button" id="micHindi" aria-pressed="false">🎤 बोलें</button>
+          <button type="button" id="btnClearHindi">साफ़ करें</button>
+          <button type="button" id="favHindi" aria-pressed="false">☆ सहेजें</button>
+        </div>
+      </div>
+      <p id="speechStatus" class="speech-status" role="status" aria-live="polite">Speech to sign is free in supported browsers (Chrome/Edge). Tap Speak and allow microphone.</p>
+
+      <div class="playback" aria-label="Playback controls">
+        <label for="speed">Speed
+          <select id="speed">
+            <option value="-2">0.5× slow</option><option value="-1">0.7×</option>
+            <option value="0" selected>1× normal</option><option value="1">1.4×</option><option value="2">2× fast</option>
+          </select>
+        </label>
+        <button type="button" id="replay" disabled>↻ Replay</button>
+        <button type="button" id="stop" disabled>■ Stop</button>
+      </div>
+
+      <section class="gloss-box" aria-labelledby="gloss-title">
+        <div class="row between"><h2 id="gloss-title">Sign sequence</h2><span id="queueStatus" role="status">Ready</span></div>
+        <div id="glossChips" class="chips" aria-live="polite"><span class="muted">Your signs will appear here.</span></div>
+        <details><summary>Details / debugger</summary><div id="debugger" aria-live="polite"></div>
+        <button type="button" id="clrDebugger">Clear details</button></details>
+      </section>
+    </div>
+
+    <div class="panel avatar-panel" aria-label="Signing avatar">
+      <div id="loading" class="loading" role="status"><span class="spinner" aria-hidden="true"></span>Loading avatar…</div>
+      <div class="CWASAPanel av0"><div class="divAv av0">
+        <canvas class="canvasAv av0" ondragstart="return false" width="374" height="403" aria-label="3D avatar signing"></canvas>
+      </div></div>
+      <div id="currentWord" class="current-word" aria-live="polite">Hello</div>
+      <p class="avatar-note">Watch the hands, face, and movement together. Use Replay and slow speed to practise.</p>
+    </div>
+  </section>
+
+  <section id="examples" class="section" aria-labelledby="examples-title">
+    <div class="section-head"><div><p class="eyebrow">Start here</p><h2 id="examples-title">Example sentences</h2></div>
+    <p>Every example uses signs verified in the database.</p></div>
+    <div id="exampleGrid" class="card-grid"></div>
+  </section>
+
+  <section class="section" aria-labelledby="categories-title">
+    <div class="section-head"><div><p class="eyebrow">Learn by topic</p><h2 id="categories-title">Sign categories</h2></div>
+    <p>Tap a sign to play it. Tap + to add it to the English box.</p></div>
+    <div id="categoryGrid" class="category-grid"></div>
+  </section>
+
+  <section id="dictionary" class="section panel dictionary" aria-labelledby="dictionary-title">
+    <div class="section-head"><div><p class="eyebrow">Full database</p><h2 id="dictionary-title">Searchable sign dictionary</h2></div>
+    <p id="dictSummary">Loading signs…</p></div>
+    <div class="dict-tools">
+      <label>Search signs<input id="dictSearch" type="search" placeholder="Try school, mother, rain, computer…" autocomplete="off"></label>
+      <label>Category<select id="dictCategory"><option value="">All signs</option></select></label>
+      <label>Show<select id="dictFilter"><option value="all">All</option><option value="favorites">★ Favorites</option><option value="letters">Letters & numbers</option></select></label>
+    </div>
+    <div id="alphaBar" class="alpha-bar" aria-label="Filter by first letter"></div>
+    <div id="dictGrid" class="dict-grid" aria-live="polite"></div>
+    <button type="button" id="dictMore" class="more" hidden>Show more signs</button>
+  </section>
+
+  <section class="section two-col">
+    <div class="panel"><h2>★ Favorites</h2><div id="favoritesList" class="saved-list"></div></div>
+    <div class="panel"><div class="row between"><h2>Recent history</h2><button type="button" id="clearHistory">Clear</button></div>
+    <div id="historyList" class="saved-list"></div><p class="hint">Favorites and history stay only on this device.</p></div>
+  </section>
+
+  <section id="school" class="section" aria-labelledby="school-title">
+    <div class="section-head"><div><p class="eyebrow">For schools</p><h2 id="school-title">Classroom lesson packs</h2></div>
+    <p>Teacher-led practice. Every sign below is checked against the project database; signs still need Deaf ISL validation before formal classroom adoption.</p></div>
+    <div id="lessonGrid" class="card-grid"></div>
+    <div class="two-col school-tools">
+      <div class="panel"><h2>Practice quiz</h2><p>Watch the sign, choose the word. Score stays on this device.</p>
+        <button type="button" id="quizStart" class="primary">Start quiz</button>
+        <div id="quizBox" aria-live="polite"></div></div>
+      <div class="panel"><h2>Printable flashcards</h2><p>Print word cards for the current lesson pack. Use the app to watch each sign.</p>
+        <label>Pack <select id="flashPack"><option value="maths">Class 2 Maths</option><option value="hindi">Class 3 Hindi</option><option value="daily">Daily school words</option></select></label>
+        <div class="actions"><button type="button" id="flashShow">Show cards</button><button type="button" id="flashPrint">🖨 Print flashcards</button></div>
+        <div id="flashGrid" class="flash-grid"></div></div>
+    </div>
+    <div class="panel pilot"><h2>School pilot & validation plan</h2>
+      <ol><li><strong>Validate:</strong> Deaf ISL users/teachers review every lesson-pack sign; correct or remove doubtful signs.</li>
+      <li><strong>Pilot:</strong> 2–4 weeks, one class, teacher-led 15-minute sessions; no student accounts or personal data.</li>
+      <li><strong>Measure:</strong> words recognised before/after, teacher ease-of-use, technical failures.</li>
+      <li><strong>Decide:</strong> expand only if validation passes and learning gain is clear.</li></ol>
+      <p class="hint">Honest limit: this is a research prototype, not a certified interpreter or a replacement for a qualified ISL teacher.</p></div>
+  </section>
+
+  <section id="project" class="section" aria-labelledby="project-title">
+    <div class="section-head"><div><p class="eyebrow">Original project</p><h2 id="project-title">Funding, collaboration & team</h2></div></div>
+    <div class="panel project-info">
+      <h3>Automatic Generation of Sign Language from Hindi Text for communication and education of hearing impaired people</h3>
+      <p><strong>Funding agency:</strong> SEED Division of DST (Department of Science & Technology) · <strong>Funding amount:</strong> Rs. 17,26,560</p>
+      <p>Text to Indian Sign Language conversion is a DST sponsored research project carried out at <strong>Thapar University, Patiala</strong>.</p>
+      <h3>Collaboration & contributors</h3>
+      <p>Special thanks to <strong>All India Pingalwara Charitable Society, Amritsar</strong> for their contributions.</p>
+      <p>Thanks to <strong>Mr R.P Singh, Principal of Bhagat Puran Singh School, Amritsar</strong> for their support, and to <strong>Patiala School for the Deaf</strong> and <strong>Patiala School for the Blind, Patiala</strong>.</p>
+      <h3>Objective</h3>
+      <p>To develop an Indian Sign Language generation system from Hindi text: an online multilingual multimedia ISL dictionary, Hindi parser, HamNoSys generation, and avatar animation of ISL corresponding to input text.</p>
+    </div>
+    <h3 class="team-head">Current team</h3>
+    <div class="team-grid">
+      <article class="team-card"><img src="images/parteek_sir.jpg" alt="Dr. Parteek Bhatia"><h3>Dr. Parteek Bhatia</h3><p>Associate Professor, Department of Computer Science and Engineering, Thapar University, Patiala. More than eighteen years of academic experience, including six years at D.A.V College Amritsar. B.Tech from SLIET, MS from BITS Pilani, Ph.D on “UNL Based Machine Translation System for Punjabi Language” from Thapar University. Research interests: NLP, Machine Learning and Human Computer Interface for Education of Hearing Impaired people.</p></article>
+      <article class="team-card"><img src="images/sanmeet_mam.png" alt="Dr. Sanmeet Kaur"><h3>Dr. Sanmeet Kaur</h3><p>Assistant Professor, Computer Science and Engineering Department, Thapar University Patiala. ME (Software Engineering) 2008 and PhD 2015 from Thapar University Patiala. Certified Ethical Hacker (C|EH). Areas: Network Security, Software Testing and Software Engineering.</p></article>
+      <article class="team-card"><img src="images/sugandhi.jpg" alt="Sugandhi"><h3>Sugandhi</h3><p>Junior Research Fellow at Thapar University, Patiala. BCA 2012 from Punjabi University, Patiala and MCA 2015 from Thapar University, Patiala. Developing a system for ISL Automation for hearing impaired communities.</p></article>
+      <article class="team-card"><img src="images/div.jpg" alt="Divanshu Singh"><h3>Divanshu Singh</h3><p>Completed BCA from MVN University in 2015 and pursuing MCA from Thapar University. Working as software developer for this project.</p></article>
+    </div>
+    <h3 class="team-head">Past team</h3>
+    <div class="team-grid">
+      <article class="team-card"><h3>Khushdeep Kaur</h3><p>Research Assistant at Thapar University, Patiala. B.Tech in Computer Science and Engineering and ME in Software Engineering in 2016 from Thapar University, Patiala. Developed a system for creation of HamNoSys based ISL Dictionary.</p></article>
+    </div>
+    <div class="panel"><h3>Publications</h3><ul>
+      <li>Rupinder Kaur and Parteek Kumar, “HamNoSys generation system for sign language,” ICACCI 2014, IEEE.</li>
+      <li>Khushdeep Kaur and Parteek Kumar, “HamNoSys to SiGML Conversion System for Sign Language Automation,” Procedia Computer Science, Volume 89, 2016, Pages 794–803.</li>
+      <li>Rupinder Kaur and Parteek Bhatia, <em>Sign Language Automation</em>, Thapar University Patiala, 2014.</li>
+    </ul></div>
+  </section>
+
+  <section id="collaborate" class="section" aria-labelledby="collab-title">
+    <div class="section-head"><div><p class="eyebrow">Collaborate & adopt</p><h2 id="collab-title">Bring this to your school or research group</h2></div></div>
+    <div class="two-col">
+      <div class="panel"><h3>Prof. Parteek Bhatia</h3>
+        <p><strong>Project lead</strong> · 25+ Years of Global Academic Experience</p>
+        <p>Research in natural language processing, machine learning, and human-computer interaction for education of hearing-impaired people, including HamNoSys generation and HamNoSys-to-SiGML conversion for sign-language automation.</p>
+        <p>Schools, Deaf ISL validators, teachers, and researchers are invited to collaborate on sign validation, classroom pilots, lesson packs, and adoption for communication and education.</p>
+        <p><a class="cta-link" href="mailto:parteek.bhatia@gmail.com?subject=Text%20to%20ISL%20collaboration%20%2F%20school%20pilot">✉ parteek.bhatia@gmail.com</a></p></div>
+      <form class="panel" id="collabForm">
+        <h3>Collaboration enquiry</h3>
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>School / organisation<input name="org" autocomplete="organization"></label>
+        <label>I am a<select name="role"><option>School / teacher</option><option>Deaf ISL validator</option><option>Researcher</option><option>Parent / community member</option><option>Other</option></select></label>
+        <label>Message<textarea name="message" rows="4" required placeholder="We would like to validate signs / run a classroom pilot / adopt lesson packs…"></textarea></label>
+        <button type="submit" class="primary">Send enquiry by email</button>
+        <p class="hint">Opens your email app addressed to Prof. Parteek Bhatia. Nothing is stored on this site.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <ol><li><strong>Type, speak or tap</strong><span>English, Hindi, speech, an example, or a dictionary sign.</span></li>
+    <li><strong>Words become gloss</strong><span>Known words map to database signs; unknown words fingerspell.</span></li>
+    <li><strong>Avatar signs</strong><span>Replay at slow speed and practise the movement.</span></li></ol>
+  </section>
+</main>
+<footer><img src="images/logo.png" alt="" width="42" height="42"><p><strong>Text to Indian Sign Language</strong> · DST sponsored research project, Thapar University, Patiala.<br>
+Research prototype — signs are being validated with Deaf ISL users.</p><a href="#project">Funding & team</a></footer>
 <script src="js/app.js"></script>
 </body></html>

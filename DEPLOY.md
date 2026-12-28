@@ -36,4 +36,4 @@ CNAME `sign` → `<project>.pages.dev`. `_headers` then takes effect.
 - Confirm redistribution rights: SiGML lexicon, CWASA avatar assets,
   contributor code (no LICENSE in original repo).
 - Deaf ISL validation of signs; keep prototype disclaimer until done.
-- Decide name/branding on page (currently Learn and Feel Labs only).
+- Decide name/branding on page (original project branding: Thapar University / DST).
