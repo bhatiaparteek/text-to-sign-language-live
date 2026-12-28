@@ -27,3 +27,10 @@ Verified locally in Chrome and Firefox (Xvfb): English `hello student learn`, Hi
 - 49 of 69 broken HamNoSys signs repaired (invalid `hampinchopen` token, modifier order, static-sign action) and pre-converted to gestural SiGML via CWASA pipeline; 20 remain fingerspelling fallback. Details: SIGN-QUALITY-REPORT.md.
 - SCHOOL given its lowering movement (ISLRTC-based reference); teacher/question/answer/pen/paper parameter differences listed for Deaf validation, not rewritten.
 - Avatar canvas aspect-ratio fixed (no stretching); 300 ms hold between signs.
+
+
+## UI redesign (2026-12-28)
+- Avatar fixed/sticky in right panel on desktop (always visible), compact sticky bar on mobile; left content switches by tabs: Speak / Type / Examples / Lessons / Dictionary / Teacher / About.
+- Playback controls, sign sequence chips, current sign and "Now signing" live inside the avatar panel.
+- Clicking examples/signs/lessons/quiz/flashcards never scrolls the page; playing example card is highlighted.
+- Homepage uncluttered: compact intro + tabs; funding/university/team only in About; email address not shown on top (contact buttons are mailto; address only in lower Collaborate section).

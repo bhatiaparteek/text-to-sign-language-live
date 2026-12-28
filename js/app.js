@@ -115,6 +115,7 @@ function applySpeed(){
 }
 function stopPlayback(message){
   playToken++;queue=[];currentItem=null;avatarbusy=false;
+  document.querySelectorAll('.example-card.playing').forEach(function(c){c.classList.remove('playing');});
   if(queueTimer)clearInterval(queueTimer);queueTimer=null;
   $('stop').disabled=true;setStatus(message||'Stopped');renderChips(lastSequence,-1);
 }
@@ -122,13 +123,14 @@ function playSignSequence(items,sourceText,lang){
   items=(items||[]).filter(function(x){return x&&x.sign;});
   if(!items.length){setStatus('No signs found');logLine('No signs found for that text.');return;}
   stopPlayback('Playing…');lastSequence=items.slice();queue=items.slice();
+  var np=$('nowPlaying');if(np)np.textContent=sourceText||(items.length===1&&items[0].label==='?'?'Quiz — watch the sign':items.map(function(x){return x.label;}).join(' → '));
   $('replay').disabled=false;$('stop').disabled=false;renderChips(lastSequence,0);
   if(sourceText)addHistory(sourceText,lang||'en');
   var token=playToken,index=0,busySince=0,lastEnd=0;applySpeed();
   queueTimer=setInterval(function(){
     if(token!==playToken)return;
     if(avatarbusy&&busySince&&Date.now()-busySince>12000){logLine('Sign timed out, moving on.');avatarbusy=false;busySince=0;}
-    if(!queue.length&&!avatarbusy){clearInterval(queueTimer);queueTimer=null;$('stop').disabled=true;setStatus('Finished');renderChips(lastSequence,lastSequence.length);$('currentWord').textContent='Finished';return;}
+    if(!queue.length&&!avatarbusy){clearInterval(queueTimer);queueTimer=null;$('stop').disabled=true;setStatus('Finished');renderChips(lastSequence,lastSequence.length);$('currentWord').textContent='Finished';document.querySelectorAll('.example-card.playing').forEach(function(c){c.classList.remove('playing');});return;}
     if(avatarbusy){lastEnd=Date.now();
       var se=document.querySelector('.statusExtra'),err=se?se.value||'':'';
       if(err.indexOf('invalid')!==-1){logLine('Error: '+err);avatarbusy=false;}
@@ -172,7 +174,7 @@ function savedItem(text,lang,isFav){
   var row=document.createElement('div');row.className='saved-item';
   var span=document.createElement('span');span.textContent=(lang==='hi'?'हिंदी · ':'English · ')+text;row.appendChild(span);
   var play=document.createElement('button');play.type='button';play.textContent='▶ Play';
-  play.addEventListener('click',function(){switchTab(lang);if(lang==='hi'){$('transliterateTextarea').value=text;playHindi(text,false);}else{$('engtext').value=text;playEnglish(text,false);}window.scrollTo({top:0,behavior:'smooth'});});
+  play.addEventListener('click',function(){switchTab(lang);if(lang==='hi'){$('transliterateTextarea').value=text;playHindi(text,false);}else{$('engtext').value=text;playEnglish(text,false);}});
   row.appendChild(play);
   if(isFav){var rm=document.createElement('button');rm.type='button';rm.textContent='Remove';rm.setAttribute('aria-label','Remove favorite '+text);rm.addEventListener('click',function(){toggleFavorite(lang+':'+text);});row.appendChild(rm);}
   return row;
@@ -203,10 +205,14 @@ function renderExamples(){
     var gloss=document.createElement('p');gloss.className='hint';gloss.textContent='Signs: '+signs.map(pretty).join(' → ');
     var b=document.createElement('button');b.type='button';b.className='primary';b.textContent='▶ Play example';
     b.addEventListener('click',function(){
+      document.querySelectorAll('.example-card.playing').forEach(function(c){c.classList.remove('playing');});
+      b.textContent='▶ Playing on avatar →';
+      setTimeout(function(){b.textContent='▶ Play example';},2500);
       switchTab(ex.lang);
       if(ex.lang==='hi'){$('transliterateTextarea').value=ex.text;updateCounts();playHindi(ex.text,true);}
       else{$('engtext').value=ex.text;updateCounts();playSignSequence(signs.map(function(s){return{sign:s,label:pretty(s)};}),ex.text,'en');}
-      window.scrollTo({top:0,behavior:'smooth'});
+      card.classList.add('playing');
+
     });
     card.append(badge,h,p,gloss,b);grid.appendChild(card);
   });
@@ -215,9 +221,9 @@ function signButton(sign){
   var wrap=document.createElement('span');wrap.className='sign-chip';
   var play=document.createElement('button');play.type='button';play.textContent='▶ '+pretty(sign);
   play.setAttribute('aria-label','Play sign '+pretty(sign));
-  play.addEventListener('click',function(){playSignSequence([{sign:sign,label:pretty(sign)}],null,'en');window.scrollTo({top:0,behavior:'smooth'});});
+  play.addEventListener('click',function(){playSignSequence([{sign:sign,label:pretty(sign)}],null,'en');});
   var add=document.createElement('button');add.type='button';add.className='add';add.textContent='+';add.title='Add to English box';add.setAttribute('aria-label','Add '+pretty(sign)+' to English box');
-  add.addEventListener('click',function(){switchTab('en');$('engtext').value=($('engtext').value.trim()+' '+pretty(sign)).trim();updateCounts();$('engtext').focus();});
+  add.addEventListener('click',function(){$('engtext').value=($('engtext').value.trim()+' '+pretty(sign)).trim();updateCounts();add.textContent='✓';setTimeout(function(){add.textContent='+';},1200);});
   wrap.append(play,add);return wrap;
 }
 function renderCategories(){
@@ -259,9 +265,9 @@ function renderDictionary(){
     var small=document.createElement('small');small.textContent=categoryOf(sign)||(isFallback(sign)?'Fingerspelling fallback in Chrome':'Database sign');
     var actions=document.createElement('div');actions.className='dict-actions';
     var play=document.createElement('button');play.type='button';play.textContent='▶ Play';
-    play.addEventListener('click',function(){playSignSequence([{sign:sign,label:pretty(sign)}],null,'en');window.scrollTo({top:0,behavior:'smooth'});});
+    play.addEventListener('click',function(){playSignSequence([{sign:sign,label:pretty(sign)}],null,'en');});
     var add=document.createElement('button');add.type='button';add.textContent='+ Add';
-    add.addEventListener('click',function(){switchTab('en');$('engtext').value=($('engtext').value.trim()+' '+pretty(sign)).trim();updateCounts();});
+    add.addEventListener('click',function(){$('engtext').value=($('engtext').value.trim()+' '+pretty(sign)).trim();updateCounts();add.textContent='✓ Added';setTimeout(function(){add.textContent='+ Add';},1200);});
     var fav=document.createElement('button');fav.type='button';var key='sign:'+sign;
     fav.textContent=favorites.has(key)?'★':'☆';fav.setAttribute('aria-label',(favorites.has(key)?'Remove favorite ':'Save favorite ')+pretty(sign));fav.setAttribute('aria-pressed',favorites.has(key));
     fav.addEventListener('click',function(){toggleFavorite(key);});
@@ -334,7 +340,8 @@ var recognition=null,listeningLang=null;
 function speechStatus(t){var el=$('speechStatus');if(el)el.textContent=t;}
 function stopListening(){if(recognition){try{recognition.stop();}catch(e){}}recognition=null;listeningLang=null;
   ['micEng','micHindi'].forEach(function(id){var b=$(id);if(b){b.classList.remove('listening');b.setAttribute('aria-pressed','false');}});
-  if($('micEng'))$('micEng').textContent='🎤 Speak';if($('micHindi'))$('micHindi').textContent='🎤 बोलें';}
+  if($('micEng'))$('micEng').innerHTML='<span aria-hidden="true">🎤</span><strong>Speak English</strong><small>“Hello student, learn sign language”</small>';
+  if($('micHindi'))$('micHindi').innerHTML='<span aria-hidden="true">🎤</span><strong>हिंदी बोलें</strong><small>“नमस्ते, छात्र स्कूल में किताब पढ़ता है”</small>';}
 function startListening(lang){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){speechStatus('Speech is not supported in this browser. Please use Chrome or Edge, or type your sentence.');return;}
@@ -342,11 +349,13 @@ function startListening(lang){
   stopListening();switchTab(lang);
   recognition=new SR();recognition.lang=lang==='hi'?'hi-IN':'en-IN';recognition.interimResults=true;recognition.continuous=false;listeningLang=lang;
   var btn=$(lang==='hi'?'micHindi':'micEng'),box=$(lang==='hi'?'transliterateTextarea':'engtext');
-  btn.classList.add('listening');btn.setAttribute('aria-pressed','true');btn.textContent='⏹ Listening… tap to stop';
+  var tr0=$('speechTranscript');if(tr0)tr0.textContent='';
+  btn.classList.add('listening');btn.setAttribute('aria-pressed','true');btn.innerHTML='<span aria-hidden="true">⏹</span><strong>Listening… tap to stop</strong><small>Speak one sentence</small>';
   speechStatus(lang==='hi'?'सुन रहे हैं… हिंदी में बोलें।':'Listening… speak now.');
   recognition.onresult=function(e){var final='',interim='';
     for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)final+=e.results[i][0].transcript;else interim+=e.results[i][0].transcript;}
     box.value=(final||interim).slice(0,500);updateCounts();
+    var tr=$('speechTranscript');if(tr)tr.textContent='“'+(final||interim)+'”';
     if(final){speechStatus('Heard: '+final+' — playing signs.');stopListening();
       if(lang==='hi')playHindi(final,true);else playEnglish(final,true);}};
   recognition.onerror=function(e){stopListening();
@@ -384,7 +393,7 @@ function renderLessons(){
     var b=document.createElement('button');b.type='button';b.className='primary';b.textContent=done?'▶ Play again ✓ done':'▶ Play lesson';
     b.addEventListener('click',function(){playSignSequence(signs.map(function(s){return{sign:s,label:pretty(s)};}),lesson.title,'en');
       if(progress.lessons.indexOf(lesson.id)===-1)progress.lessons.push(lesson.id);saveProgress();renderLessons();
-      window.scrollTo({top:0,behavior:'smooth'});});
+      });
     card.append(badge,h,p,b);grid.appendChild(card);
   });saveProgress();
 }
@@ -406,14 +415,14 @@ function startQuiz(){
       saveProgress();opts.querySelectorAll('button').forEach(function(x){x.disabled=true;});});
     opts.appendChild(b);});
   box.appendChild(opts);
-  playSignSequence([{sign:quizAnswer,label:'?'}],null,'en');window.scrollTo({top:0,behavior:'smooth'});
+  playSignSequence([{sign:quizAnswer,label:'?'}],null,'en');
 }
 function renderFlashcards(){
   var pack=$('flashPack').value,grid=$('flashGrid');grid.textContent='';
   FLASH[pack].filter(function(s){return lookup[s];}).forEach(function(sign){
     var card=document.createElement('button');card.type='button';card.className='flash-card';card.textContent=pretty(sign);
     var small=document.createElement('small');small.textContent='tap to watch sign';card.appendChild(small);
-    card.addEventListener('click',function(){playSignSequence([{sign:sign,label:pretty(sign)}],null,'en');window.scrollTo({top:0,behavior:'smooth'});});
+    card.addEventListener('click',function(){playSignSequence([{sign:sign,label:pretty(sign)}],null,'en');});
     grid.appendChild(card);});
 }
 function toggleClass(cls,btn){var on=document.body.classList.toggle(cls);btn.setAttribute('aria-pressed',on);return on;}
@@ -422,10 +431,7 @@ function wireSchool(){
   $('micHindi').addEventListener('click',function(){startListening('hi');});
   if(!(window.SpeechRecognition||window.webkitSpeechRecognition)){
     speechStatus('Speech to sign needs Chrome or Edge (free, no account). In this browser, please type your sentence.');}
-  $('startSpeak').addEventListener('click',function(){startListening($('panel-en').hidden?'hi':'en');});
-  $('startType').addEventListener('click',function(){$('engtext').focus();$('engtext').scrollIntoView({behavior:'smooth',block:'center'});});
-  var teacher=function(){toggleClass('teacher',$('teacherMode'));window.scrollTo({top:0,behavior:'smooth'});};
-  $('teacherMode').addEventListener('click',teacher);$('startTeacher').addEventListener('click',teacher);
+  $('teacherMode').addEventListener('click',function(){toggleClass('teacher',this);});
   $('fontToggle').addEventListener('click',function(){toggleClass('large-text',this);});
   $('contrastToggle').addEventListener('click',function(){toggleClass('high-contrast',this);});
   $('quizStart').addEventListener('click',startQuiz);
@@ -445,3 +451,29 @@ function wireSchool(){
 wireSchool();
 /* render school content once sign data arrives */
 var schoolWait=setInterval(function(){if(signKeys.length){clearInterval(schoolWait);renderLessons();renderFlashcards();}},400);
+
+/* ---------- Views: left content changes, avatar stays fixed right ---------- */
+var VIEWS=['speak','type','examples','lessons','dictionary','teacher','about'];
+var VIEW_ALIAS={school:'lessons',project:'about',collaborate:'about',categories:'examples',home:'speak'};
+function showView(name,updateHash){
+  if(VIEW_ALIAS[name])name=VIEW_ALIAS[name];
+  if(VIEWS.indexOf(name)===-1)name='speak';
+  VIEWS.forEach(function(v){
+    $('view-'+v).hidden=v!==name;
+    var t=$('vtab-'+v);t.setAttribute('aria-selected',v===name);t.tabIndex=v===name?0:-1;
+  });
+  if(updateHash!==false){try{history.replaceState(null,'','#'+name);}catch(e){}}
+}
+document.querySelectorAll('.view-tab').forEach(function(tab){
+  tab.addEventListener('click',function(){showView(tab.getAttribute('data-view'));});
+});
+document.querySelector('.view-tabs').addEventListener('keydown',function(e){
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  var current=VIEWS.filter(function(v){return !$('view-'+v).hidden;})[0]||'speak';
+  var i=VIEWS.indexOf(current),next=VIEWS[(i+(e.key==='ArrowRight'?1:-1)+VIEWS.length)%VIEWS.length];
+  showView(next);$('vtab-'+next).focus();
+});
+document.querySelectorAll('[data-goto]').forEach(function(el){
+  el.addEventListener('click',function(e){e.preventDefault();showView(el.getAttribute('data-goto'));});
+});
+showView((location.hash||'').replace('#','')||'speak',false);
