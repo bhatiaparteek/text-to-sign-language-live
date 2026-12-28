@@ -22,3 +22,8 @@ Verified locally in Chrome and Firefox (Xvfb): English `hello student learn`, Hi
 - Teacher/classroom mode, larger text, high contrast, PWA manifest + service worker offline cache.
 - Collaboration section: Prof. Parteek Bhatia, project lead, mailto enquiry form.
 - Honest limits: research prototype; Deaf ISL validation mandatory before formal adoption; not a certified interpreter.
+
+## Sign quality pass (2026-12-28)
+- 49 of 69 broken HamNoSys signs repaired (invalid `hampinchopen` token, modifier order, static-sign action) and pre-converted to gestural SiGML via CWASA pipeline; 20 remain fingerspelling fallback. Details: SIGN-QUALITY-REPORT.md.
+- SCHOOL given its lowering movement (ISLRTC-based reference); teacher/question/answer/pen/paper parameter differences listed for Deaf validation, not rewritten.
+- Avatar canvas aspect-ratio fixed (no stretching); 300 ms hold between signs.

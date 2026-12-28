@@ -124,17 +124,18 @@ function playSignSequence(items,sourceText,lang){
   stopPlayback('Playing…');lastSequence=items.slice();queue=items.slice();
   $('replay').disabled=false;$('stop').disabled=false;renderChips(lastSequence,0);
   if(sourceText)addHistory(sourceText,lang||'en');
-  var token=playToken,index=0,busySince=0;applySpeed();
+  var token=playToken,index=0,busySince=0,lastEnd=0;applySpeed();
   queueTimer=setInterval(function(){
     if(token!==playToken)return;
     if(avatarbusy&&busySince&&Date.now()-busySince>12000){logLine('Sign timed out, moving on.');avatarbusy=false;busySince=0;}
     if(!queue.length&&!avatarbusy){clearInterval(queueTimer);queueTimer=null;$('stop').disabled=true;setStatus('Finished');renderChips(lastSequence,lastSequence.length);$('currentWord').textContent='Finished';return;}
-    if(avatarbusy){
+    if(avatarbusy){lastEnd=Date.now();
       var se=document.querySelector('.statusExtra'),err=se?se.value||'':'';
       if(err.indexOf('invalid')!==-1){logLine('Error: '+err);avatarbusy=false;}
       return;
     }
     if(!queue.length)return;
+    if(lastEnd&&Date.now()-lastEnd<300)return; /* brief hold between signs for clear transitions */
     var item=queue.shift();currentItem=item;renderChips(lastSequence,index);index++;
     setStatus('Playing '+index+' of '+lastSequence.length);logLine('Playing sign: '+item.label);
     if(!lookup[item.sign]||isFallback(item.sign)){
