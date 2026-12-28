@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text to Indian Sign Language Avatar — Learn and Feel Labs</title>
+<meta name="description" content="Type English or Hindi text and watch an avatar sign it in Indian Sign Language. Free research prototype by Learn and Feel Labs.">
+<link rel="icon" href="images/favicon.png">
+<link href="vendor-local/bootstrap.min.css" rel="stylesheet">
+<link href="css/custom.css" rel="stylesheet">
+<link rel="stylesheet" href="css/cwasa.css">
+<script src="avatar_files/allcsa.js"></script>
+<script>var TUavatarLoaded=false;var avatarbusy=false;</script>
+</head>
+<body onload="CWASA.init();">
+<nav class="navbar navbar-default navbar-fixed-top"><div class="container">
+<div class="navbar-header"><a class="navbar-brand" href="./" style="padding:0 0 0 10px"><img src="images/logo.png" alt="Learn and Feel Labs" style="height:55px"></a></div>
+<ul class="nav navbar-nav navbar-right"><li><a href="https://learnandfeellabs.com/">Learn and Feel Labs</a></li></ul>
+</div></nav>
+<div class="container" id="loading"><div class="row"><div class="col-md-12 text-center">
+<span style="background:#ebf8a4;padding:8px 20px">Loading avatar. Please wait…</span>
+</div></div></div>
+<div class="container" id="avatar_wrapper" style="display:none"><div class="row">
+<div class="col-md-6">
+<h1 id="hellomsg" style="font-weight:bold">Hello! I am your ISL avatar.</h1>
+<div id="leftSide" style="display:none">
+<ul class="nav nav-tabs nav-justified">
+<li><a href="#" id="menu1-h">English to ISL</a></li>
+<li><a href="#" id="menu2-h">Hindi to ISL</a></li>
+<li><a href="#" id="menu3-h">Examples</a></li>
+</ul>
+<div id="menu1"><br><label for="engtext">Enter English text here</label>
+<textarea id="engtext" class="form-control" maxlength="500" style="width:100%;height:80px"></textarea><br>
+<button type="button" id="playeng" class="btn btn-primary">Play</button>
+<button type="button" id="btnClearEng" class="btn btn-default">Clear</button></div>
+<div id="menu2" style="display:none"><br><label for="transliterateTextarea">Enter Hindi text (Devanagari):</label>
+<textarea class="form-control" id="transliterateTextarea" maxlength="500" style="width:100%;height:80px">नमस्ते, छात्र स्कूल में किताब पढ़ता है।</textarea><br>
+<button type="button" id="playhindi" class="btn btn-primary">Play</button>
+<button type="button" id="btnClearHindi" class="btn btn-default">Clear</button></div>
+<div id="menu3" style="display:none;max-height:250px;overflow-y:scroll"><br><label>Example Sentences</label>
+<table class="table table-striped"><tbody id="examples"></tbody></table></div>
+<br>
+<div id="debugpane"><label>Gloss / Debugger:</label>
+<button type="button" id="clrDebugger" style="float:right" class="btn btn-sm">Clear</button>
+<div style="clear:both"></div><div id="debugger" aria-live="polite"></div></div>
+<p style="margin-top:16px;color:#555">Research prototype. Signs are from the original project lexicon and are being validated with Deaf ISL users; please do not rely on it as a certified interpreter.</p>
+</div></div>
+<div class="col-md-6"><div class="CWASAPanel av0" align="center"><div class="divAv av0">
+<canvas class="canvasAv av0" ondragstart="return false" width="374" height="403"></canvas>
+</div></div><div id="currentWord" class="alert alert-warning"></div></div>
+</div></div>
+<script src="js/app.js"></script>
+</body></html>
