@@ -130,7 +130,7 @@ function playSignSequence(items,sourceText,lang){
   queueTimer=setInterval(function(){
     if(token!==playToken)return;
     if(avatarbusy&&busySince&&Date.now()-busySince>12000){logLine('Sign timed out, moving on.');avatarbusy=false;busySince=0;}
-    if(!queue.length&&!avatarbusy){clearInterval(queueTimer);queueTimer=null;$('stop').disabled=true;setStatus('Finished');renderChips(lastSequence,lastSequence.length);$('currentWord').textContent='Finished';document.querySelectorAll('.example-card.playing').forEach(function(c){c.classList.remove('playing');});return;}
+    if(!queue.length&&!avatarbusy){clearInterval(queueTimer);queueTimer=null;$('stop').disabled=true;setStatus('Finished');renderChips(lastSequence,lastSequence.length);document.querySelectorAll('.example-card.playing').forEach(function(c){c.classList.remove('playing');});return;}
     if(avatarbusy){lastEnd=Date.now();
       var se=document.querySelector('.statusExtra'),err=se?se.value||'':'';
       if(err.indexOf('invalid')!==-1){logLine('Error: '+err);avatarbusy=false;}

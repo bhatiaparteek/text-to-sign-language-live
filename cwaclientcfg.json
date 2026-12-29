@@ -2,8 +2,8 @@
   "description": "========  CWASA client configuration data. Server version  ========",
   "avSettings": [
     {
-      "width": 374,
-      "height": 403,
+      "width": 480,
+      "height": 517,
       "avList": "avsfull",
       "initAv": "marc",
       "initSiGMLURL": "scotland-H.sigml"
